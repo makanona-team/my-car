@@ -454,7 +454,11 @@ public class Dash implements Obd.Listener {
 
     void buildCruiser() {
         rdPrefix = "cr_"; rdDefs = CR_DEF;
+        int before = view.getChildCount();
         buildTop();
+        final List<View> top = new ArrayList<View>();
+        for (int i = before; i < view.getChildCount(); i++) top.add(view.getChildAt(i));
+        setupAutoHide(top);
         // صف الأيقونات
         int n = CR_DEF.length;
         float slot = 1240f / n;
@@ -494,6 +498,11 @@ public class Dash implements Obd.Listener {
         prayerBanner.setPadding(px(14), 0, px(14), 0);
         place(prayerBanner, 40, 360, 360, 42);
         prayerBanner.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openScreen(PrayerActivity.class); } });
+        // مؤشر السرعة
+        mapSpeed = rtext("-- " + I18n.L("كم/س", "km/h"), 34, 0xFFFFFFFF, true);
+        mapSpeed.setBackground(round(0x991A2440, 22));
+        mapSpeed.setPadding(px(18), 0, px(18), 0);
+        place(mapSpeed, 40, 414, 360, 76);
         // السيارة
         ImageView car = new ImageView(m);
         car.setImageBitmap(CarImg.side(m, lit()));
@@ -534,6 +543,29 @@ public class Dash implements Obd.Listener {
         View.OnLongClickListener choose = new View.OnLongClickListener() { public boolean onLongClick(View v) { m.pickMusicPublic(); return true; } };
         mediaTitle.setOnClickListener(open); mediaTitle.setOnLongClickListener(choose);
         eq.setOnClickListener(open); eq.setOnLongClickListener(choose);
+    }
+
+    /** الشريط العلوي يختفي بعد 5 ثوانٍ ويظهر بلمسة على مكان فارغ (لمسة مطوّلة على الفراغ: تشغيل/إيقاف الإخفاء). */
+    void setupAutoHide(final List<View> top) {
+        final Runnable hide = new Runnable() { public void run() {
+            if (!prefs.getBoolean("top_autohide", true)) return;
+            for (final View v : top) v.animate().alpha(0f).setDuration(400).withEndAction(new Runnable() { public void run() { v.setVisibility(View.INVISIBLE); } });
+        }};
+        final Runnable show = new Runnable() { public void run() {
+            for (View v : top) { v.setVisibility(View.VISIBLE); v.animate().alpha(1f).setDuration(250); }
+            h.removeCallbacks(hide);
+            h.postDelayed(hide, 5000);
+        }};
+        h.postDelayed(hide, 5000);
+        view.setClickable(true);
+        view.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { show.run(); } });
+        view.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+            boolean on = !prefs.getBoolean("top_autohide", true);
+            prefs.edit().putBoolean("top_autohide", on).apply();
+            m.toastPublic(on ? I18n.L("الشريط العلوي يختفي تلقائياً ✓", "Top bar auto-hide on ✓") : I18n.L("الشريط العلوي ظاهر دائماً", "Top bar always visible"));
+            show.run();
+            return true;
+        }});
     }
 
     // ───────────────────────── عرض السيارة (فيديو المستخدم) ─────────────────────────
@@ -1142,8 +1174,9 @@ public class Dash implements Obd.Listener {
         if (mediaTitle == null) return;
         String[] mi = m.mediaInfoPublic();
         boolean has = mi[0] != null && mi[0].length() > 0;
-        mediaTitle.setText(has ? mi[0] : I18n.L("لا شيء قيد التشغيل", "Nothing playing"));
-        mediaSub.setText(has ? (mi[1] != null ? mi[1] : "") : I18n.L("راديو أو بلوتوث أو USB", "Radio, Bluetooth or USB"));
+        boolean pl = m.mediaPlayingPublic();
+        mediaTitle.setText(has ? mi[0] : pl ? I18n.L("موسيقى الشاشة", "Screen music") : I18n.L("لا شيء قيد التشغيل", "Nothing playing"));
+        mediaSub.setText(has ? (mi[1] != null ? mi[1] : "") : pl ? I18n.L("المشغّل الأساسي", "Factory player") : I18n.L("راديو أو بلوتوث أو USB", "Radio, Bluetooth or USB"));
         if (playIc != null) try { playIc.setImageBitmap(m.asset(m.mediaPlayingPublic() ? "ic/pause.png" : "ic/play_arrow.png")); } catch (Throwable ignored) { }
     }
 

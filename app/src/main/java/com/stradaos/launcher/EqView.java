@@ -25,7 +25,7 @@ public class EqView extends View {
 
     @Override protected void onDraw(Canvas c) {
         boolean playing = false;
-        try { playing = am != null && am.isMusicActive(); } catch (Throwable ignored) { }
+        try { playing = getContext() instanceof Main ? ((Main) getContext()).mediaPlayingPublic() : am != null && am.isMusicActive(); } catch (Throwable ignored) { }
         float w = getWidth(), h = getHeight();
         float gap = w * 0.25f / n, bw = (w - gap * (n - 1)) / n, sh = h / seg;
         for (int i = 0; i < n; i++) {

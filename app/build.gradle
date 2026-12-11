@@ -16,8 +16,8 @@ android {
         minSdk 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas.
         targetSdk 28
-        versionCode 16
-        versionName '1.4.1'
+        versionCode 17
+        versionName '1.4.2'
         manifestPlaceholders = [appLabel: 'My Car']
     }
 

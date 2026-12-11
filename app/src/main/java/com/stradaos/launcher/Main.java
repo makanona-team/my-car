@@ -150,6 +150,7 @@ public class Main extends Activity {
     private TextView timeTv, dateTv, greetTv, speedTv, gpsTv, aaBtnTv, aaSubTv, trackTv, artistTv, carTv, chipTv;
     private NowPlaying nowPlaying;
     private Boolean playingState;
+    private boolean ourPlay;
     private TextView sourceTv, timePosTv, mapTagTv, cpSubTv;
     private LiveMapView liveMap;
     private MediaWatcher mediaWatcher;
@@ -1089,7 +1090,7 @@ public class Main extends Activity {
     Weather.Now weatherNowPublic() { return weatherNow; }
     String[] mediaInfoPublic() { return new String[]{curTitle, curArtist != null && curArtist.length() > 0 ? curArtist : curSource}; }
     boolean mediaPlayingPublic() {
-        try { return playingState != null ? playingState : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive(); } catch (Throwable e) { return false; }
+        try { return playingState != null ? playingState : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() || ourPlay; } catch (Throwable e) { return ourPlay; }
     }
     boolean use24h() {
         String fmt = prefs.getString("clock", "auto");
@@ -3752,7 +3753,11 @@ public class Main extends Activity {
                 if (mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
-                if (!done && which == 0) done = startMusicApp();
+                if (!done && which == 0) {
+                    // My Car: مشغّل المصنع يُخرج الصوت عبر معالج السيارة فلا يراه أندرويد: نتذكّر نحن حالة التشغيل
+                    if (!ourPlay) { sendMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY); done = startMusicApp(); ourPlay = true; if (!done) done = true; }
+                    else { sendMediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE); ourPlay = false; done = true; }
+                }
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
                 h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
             }
@@ -3783,6 +3788,10 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() {
             if (am.isMusicActive()) return;
             if (!launchSaved("music_app")) launchPkg(pkg);
+            // My Car: المشغّل يبدأ التشغيل عند فتحه؛ نرجع للواجهة وتبقى الموسيقى بالخلفية
+            if (prefs.getBoolean("music_return", true)) h.postDelayed(new Runnable() { public void run() {
+                try { startActivity(new Intent(Main.this, Main.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); } catch (Throwable ignored) { }
+            }}, 3500);
         }}, 2500);
         return true;
     }
@@ -3827,7 +3836,7 @@ public class Main extends Activity {
     private void updatePlayIcon() {
         if (playIc == null) return;
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        boolean on = playingState != null ? playingState : am.isMusicActive();
+        boolean on = playingState != null ? playingState : am.isMusicActive() || ourPlay;
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
     }
 
