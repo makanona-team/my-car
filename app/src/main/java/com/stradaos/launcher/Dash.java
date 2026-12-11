@@ -454,10 +454,10 @@ public class Dash implements Obd.Listener {
 
     void buildCruiser() {
         rdPrefix = "cr_"; rdDefs = CR_DEF;
-        int before = view.getChildCount();
+        int before = board.getChildCount();
         buildTop();
         final List<View> top = new ArrayList<View>();
-        for (int i = before; i < view.getChildCount(); i++) top.add(view.getChildAt(i));
+        for (int i = before; i < board.getChildCount(); i++) top.add(board.getChildAt(i));
         setupAutoHide(top);
         // صف الأيقونات
         int n = CR_DEF.length;
@@ -557,9 +557,9 @@ public class Dash implements Obd.Listener {
             h.postDelayed(hide, 5000);
         }};
         h.postDelayed(hide, 5000);
-        view.setClickable(true);
-        view.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { show.run(); } });
-        view.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+        board.setClickable(true);
+        board.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { show.run(); } });
+        board.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
             boolean on = !prefs.getBoolean("top_autohide", true);
             prefs.edit().putBoolean("top_autohide", on).apply();
             m.toastPublic(on ? I18n.L("الشريط العلوي يختفي تلقائياً ✓", "Top bar auto-hide on ✓") : I18n.L("الشريط العلوي ظاهر دائماً", "Top bar always visible"));
