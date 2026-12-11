@@ -1081,6 +1081,7 @@ public class Main extends Activity {
 
     // ── واجهات لـ Dash (My Car 1.1) ──
     void runFnPublic(String id) { runFn(id); }
+    void pickMusicPublic() { pickFor("music_app", I18n.L("تطبيق الموسيقى", "Music app"), null); }
     void rebuildPublic() { rebuild(); }
     void showSettingsPublic(int c) { showSettings(c); }
     View.OnClickListener mediaClickPublic(int code) { return mediaClick(code); }
@@ -3496,9 +3497,10 @@ public class Main extends Activity {
 
     // ── apps preferidas ──
 
-    static final String[] MUSIC_PKGS = {"com.spotify.music", "in.krosbits.musicolet", "com.google.android.apps.youtube.music",
+    // My Car: مشغّل موسيقى المصنع أولاً؛ يوتيوب له زر خاص فلم يعد ضمن تطبيقات الموسيقى
+    static final String[] MUSIC_PKGS = {"com.tw.media", "com.tw.music", "com.spotify.music", "in.krosbits.musicolet", "com.google.android.apps.youtube.music",
         "com.maxrave.simpmusic", "com.maxmpz.audioplayer", "org.videolan.vlc", "deezer.android.app", "com.amazon.mp3",
-        "com.apple.android.music", "com.soundcloud.android", "com.google.android.youtube", "com.aspiro.tidal", "com.zionhuang.music",
+        "com.apple.android.music", "com.soundcloud.android", "com.aspiro.tidal", "com.zionhuang.music",
         "it.vfsfitvnm.vimusic", "app.vitune.android", "com.kapp.youtube.final"};
     static final String[] NAV_PKGS = {"com.waze", "com.google.android.apps.maps", "com.google.android.apps.mapslite", "com.sygic.aura",
         "net.osmand", "net.osmand.plus", "app.organicmaps", "com.mapswithme.maps.pro", "com.here.app.maps", "ru.yandex.yandexnavi",
@@ -3511,6 +3513,8 @@ public class Main extends Activity {
 
     /** Toca el reproductor: la app de música elegida; si no hay, la de la fuente que suena. */
     private void openMusicApp() {
+        String sv = prefs.getString("music_app", "");
+        if (sv.startsWith("com.google.android.youtube/")) prefs.edit().remove("music_app").apply();
         if (launchSaved("music_app")) return;
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }

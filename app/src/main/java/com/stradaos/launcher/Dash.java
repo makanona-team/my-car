@@ -49,9 +49,9 @@ import java.util.List;
  */
 public class Dash implements Obd.Listener {
 
-    public static final String[] LAYOUTS = {"center", "drive", "show", "garage", "main", "modes", "tesla", "classic"};
-    static final String[] LAYOUTS_AR = {"الدائرة المركزية", "القيادة", "عرض السيارة (فيديو)", "جراج 3D", "الرئيسي", "أوضاع القيادة", "تيسلا البسيط", "الكلاسيكي (StradaOS)"};
-    static final String[] LAYOUTS_EN = {"Centre circle", "Drive", "Car showcase (video)", "Garage 3D", "Main", "Drive modes", "Tesla simple", "Classic (StradaOS)"};
+    public static final String[] LAYOUTS = {"center", "drive", "show", "cruiser", "garage", "main", "modes", "tesla", "classic"};
+    static final String[] LAYOUTS_AR = {"الدائرة المركزية", "القيادة", "عرض السيارة (فيديو)", "كروزر (أيقونات وموسيقى)", "جراج 3D", "الرئيسي", "أوضاع القيادة", "تيسلا البسيط", "الكلاسيكي (StradaOS)"};
+    static final String[] LAYOUTS_EN = {"Centre circle", "Drive", "Car showcase (video)", "Cruiser (icons & music)", "Garage 3D", "Main", "Drive modes", "Tesla simple", "Classic (StradaOS)"};
 
     public static String layoutName(int i) { return I18n.L(LAYOUTS_AR[i], LAYOUTS_EN[i]); }
 
@@ -123,6 +123,7 @@ public class Dash implements Obd.Listener {
 
         if ("drive".equals(layout)) buildDrive();
         else if ("show".equals(layout)) buildShow();
+        else if ("cruiser".equals(layout)) buildCruiser();
         else {
             buildTop();
             if ("center".equals(layout)) buildCenter();
@@ -444,6 +445,97 @@ public class Dash implements Obd.Listener {
         buildRoundDock(618);
     }
 
+    // ───────────────────────── كروزر: صف أيقونات + ساعة + سيارة + شريط موسيقى ─────────────────────────
+
+    static final String[] CR_DEF = {"nav", "radio", "youtube", "music", "bt", "apps"};
+    static final int[][] CR_COL = {{0xFF34D399, 0xFF0EA5A4}, {0xFF38BDF8, 0xFF2563EB}, {0xFFFF4D4D, 0xFFC81E1E},
+        {0xFF60A5FA, 0xFF7C3AED}, {0xFFFFB347, 0xFFF97316}, {0xFF7DD3FC, 0xFF3B82F6}};
+    private EqView eq;
+
+    void buildCruiser() {
+        rdPrefix = "cr_"; rdDefs = CR_DEF;
+        buildTop();
+        // صف الأيقونات
+        int n = CR_DEF.length;
+        float slot = 1240f / n;
+        for (int i = 0; i < n; i++) {
+            final int idx = i;
+            final String t = rdTarget(i);
+            float cx = 20 + slot * (ar() ? (n - 1 - i) : i) + slot / 2;
+            FrameLayout f = new FrameLayout(m);
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, CR_COL[i]);
+            g.setCornerRadius(px(24));
+            g.setStroke(Math.max(1, px(1)), 0x55FFFFFF);
+            f.setBackground(g);
+            Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : null;
+            FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(px(appIc != null ? 54 : 44), px(appIc != null ? 54 : 44));
+            l.gravity = Gravity.CENTER;
+            if (appIc != null) { ImageView iv = new ImageView(m); iv.setImageDrawable(appIc); f.addView(iv, l); }
+            else f.addView(icon(fnIcon(t.substring(3)), 0xFFFFFFFF), l);
+            place(f, cx - 44, 72, 88, 88);
+            TextView lbl = tv(rdName(t), 16, 0xFFFFFFFF, true);
+            lbl.setGravity(Gravity.CENTER);
+            place(lbl, cx - slot / 2, 164, slot, 26);
+            View.OnClickListener go = new View.OnClickListener() { public void onClick(View v) { runTarget(t); } };
+            f.setOnClickListener(go); lbl.setOnClickListener(go);
+            View.OnLongClickListener edit = new View.OnLongClickListener() { public boolean onLongClick(View v) { pickTarget(idx); return true; } };
+            f.setOnLongClickListener(edit); lbl.setOnLongClickListener(edit);
+        }
+        // الساعة والتاريخ والصلاة
+        clockTv = rtext("", 64, 0xFFFFFFFF, true);
+        clockTv.setMaxLines(1);
+        clockTv.setEllipsize(null);
+        place(clockTv, 40, 206, 380, 90);
+        dateTv = rtext("", 17, GOLD, true);
+        dateTv.setMaxLines(2);
+        place(dateTv, 40, 298, 380, 52);
+        prayerBanner = rtext("", 16, 0xFF4ADE80, true);
+        prayerBanner.setBackground(round(0x991A2440, 16));
+        prayerBanner.setPadding(px(14), 0, px(14), 0);
+        place(prayerBanner, 40, 360, 360, 42);
+        prayerBanner.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openScreen(PrayerActivity.class); } });
+        // السيارة
+        ImageView car = new ImageView(m);
+        car.setImageBitmap(CarImg.side(m, lit()));
+        car.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        place(car, 440, 200, 800, 300);
+        litLong(m, car);
+        car.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        // شريط الموسيقى
+        FrameLayout bar = new FrameLayout(m);
+        bar.setBackground(round(0x8C0B1530, 26));
+        place(bar, 20, 520, 1240, 186);
+        eq = new EqView(m);
+        in(bar, eq, 24, 20, 1192, 120);
+        playIc = playBtn("play_arrow", 0xFF1E3A8A);
+        GradientDrawable ring = new GradientDrawable();
+        ring.setShape(GradientDrawable.OVAL);
+        ring.setColor(0xF0101A33);
+        ring.setStroke(px(4), 0xFF5B6B8C);
+        playIc.setBackground(ring);
+        playIc.setPadding(px(30), px(30), px(30), px(30));
+        in(bar, playIc, 560, 8, 120, 120);
+        ImageView prev = icon("skip_previous", 0xFFFFFFFF);
+        ImageView next = icon("skip_next", 0xFFFFFFFF);
+        in(bar, ar() ? next : prev, 430, 40, 64, 56);
+        in(bar, ar() ? prev : next, 746, 40, 64, 56);
+        prev.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+        playIc.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+        next.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_NEXT));
+        mediaTitle = tv(I18n.L("لا شيء قيد التشغيل", "Nothing playing"), 18, 0xFFFFFFFF, true);
+        mediaTitle.setGravity(Gravity.CENTER);
+        mediaTitle.setSingleLine(true);
+        mediaTitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        in(bar, mediaTitle, 240, 134, 760, 28);
+        mediaSub = tv("", 13, GOLD, false);
+        mediaSub.setGravity(Gravity.CENTER);
+        in(bar, mediaSub, 240, 160, 760, 22);
+        View.OnClickListener open = new View.OnClickListener() { public void onClick(View v) { m.runFnPublic("music"); } };
+        View.OnLongClickListener choose = new View.OnLongClickListener() { public boolean onLongClick(View v) { m.pickMusicPublic(); return true; } };
+        mediaTitle.setOnClickListener(open); mediaTitle.setOnLongClickListener(choose);
+        eq.setOnClickListener(open); eq.setOnLongClickListener(choose);
+    }
+
     // ───────────────────────── عرض السيارة (فيديو المستخدم) ─────────────────────────
 
     private android.widget.VideoView video;
@@ -742,6 +834,7 @@ public class Dash implements Obd.Listener {
         in(c, mediaSub, tx, 38, w - tx - 18, 22);
         View.OnClickListener open = new View.OnClickListener() { public void onClick(View v) { m.runFnPublic("music"); } };
         mediaTitle.setOnClickListener(open);
+        mediaTitle.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { m.pickMusicPublic(); return true; } });
     }
 
     ImageView playBtn(String ic, int c) {
@@ -817,7 +910,9 @@ public class Dash implements Obd.Listener {
     static final String[] RD_DEF = {"bt", "music", "radio", "apps", "nav", "iradio"};
     static final int[] RD_COL = {0xFF27AE60, 0xFF8E44AD, 0xFFE74C3C, 0xFF16A2B8, 0xFF2E6FD8, 0xFF5DAE3C};
 
-    String rdTarget(int i) { return prefs.getString("rd_" + i, "fn:" + RD_DEF[i]); }
+    String rdPrefix = "rd_";
+    String[] rdDefs = RD_DEF;
+    String rdTarget(int i) { return prefs.getString(rdPrefix + i, "fn:" + rdDefs[i]); }
 
     void buildRoundDock(float y) {
         int n = 6;
@@ -955,8 +1050,8 @@ public class Dash implements Obd.Listener {
         names.add(I18n.L("↺ الافتراضي", "↺ Default"));
         new TB(m, Main.dlg()).raw().setTitle(I18n.L("ماذا يفتح هذا الزر؟", "What should this button open?"))
             .setItems(names.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                if (w >= targets.size()) prefs.edit().remove("rd_" + idx).apply();
-                else prefs.edit().putString("rd_" + idx, targets.get(w)).apply();
+                if (w >= targets.size()) prefs.edit().remove(rdPrefix + idx).apply();
+                else prefs.edit().putString(rdPrefix + idx, targets.get(w)).apply();
                 m.rebuildPublic();
             }}).setNegativeButton(I18n.L("إلغاء", "Cancel"), null).show();
     }
@@ -1146,6 +1241,7 @@ public class Dash implements Obd.Listener {
         if (drive != null) drive.setRunning(false);
         if (road != null) road.setRunning(false);
         if (video != null) try { video.pause(); } catch (Throwable ignored) { }
+        if (eq != null) eq.setRunning(false);
     }
 
     public void resume() {
@@ -1154,6 +1250,7 @@ public class Dash implements Obd.Listener {
         if (drive != null) drive.setRunning(true);
         if (road != null) road.setRunning(true);
         if (video != null) try { video.start(); } catch (Throwable ignored) { }
+        if (eq != null) eq.setRunning(true);
         h.removeCallbacks(tick);
         tick.run();
     }
