@@ -49,9 +49,9 @@ import java.util.List;
  */
 public class Dash implements Obd.Listener {
 
-    public static final String[] LAYOUTS = {"center", "drive", "show", "cruiser", "garage", "main", "modes", "tesla", "classic"};
-    static final String[] LAYOUTS_AR = {"الدائرة المركزية", "القيادة", "عرض السيارة (فيديو)", "كروزر (أيقونات وموسيقى)", "جراج 3D", "الرئيسي", "أوضاع القيادة", "تيسلا البسيط", "الكلاسيكي (StradaOS)"};
-    static final String[] LAYOUTS_EN = {"Centre circle", "Drive", "Car showcase (video)", "Cruiser (icons & music)", "Garage 3D", "Main", "Drive modes", "Tesla simple", "Classic (StradaOS)"};
+    public static final String[] LAYOUTS = {"center", "drive", "show", "cruiser", "tiles", "glass", "round", "future", "emblem", "garage", "main", "modes", "tesla", "classic"};
+    static final String[] LAYOUTS_AR = {"الدائرة المركزية", "القيادة", "عرض السيارة (فيديو)", "كروزر (أيقونات وموسيقى)", "مربعات ملوّنة", "زجاجي حديث", "الدائري", "المستقبل (عداد أخضر)", "الشعار", "جراج 3D", "الرئيسي", "أوضاع القيادة", "تيسلا البسيط", "الكلاسيكي (StradaOS)"};
+    static final String[] LAYOUTS_EN = {"Centre circle", "Drive", "Car showcase (video)", "Cruiser (icons & music)", "Colour tiles", "Modern glass", "Round", "Future (green gauge)", "Emblem", "Garage 3D", "Main", "Drive modes", "Tesla simple", "Classic (StradaOS)"};
 
     public static String layoutName(int i) { return I18n.L(LAYOUTS_AR[i], LAYOUTS_EN[i]); }
 
@@ -124,6 +124,11 @@ public class Dash implements Obd.Listener {
         if ("drive".equals(layout)) buildDrive();
         else if ("show".equals(layout)) buildShow();
         else if ("cruiser".equals(layout)) buildCruiser();
+        else if ("tiles".equals(layout)) buildTiles();
+        else if ("glass".equals(layout)) buildGlass();
+        else if ("round".equals(layout)) buildRound();
+        else if ("future".equals(layout)) buildFuture();
+        else if ("emblem".equals(layout)) buildEmblem();
         else {
             buildTop();
             if ("center".equals(layout)) buildCenter();
@@ -340,6 +345,14 @@ public class Dash implements Obd.Listener {
     // ───────────────────────── الشريط العلوي ─────────────────────────
 
     void buildTop() {
+        final int before = board.getChildCount();
+        buildTopInner();
+        List<View> top = new ArrayList<View>();
+        for (int i = before; i < board.getChildCount(); i++) top.add(board.getChildAt(i));
+        setupAutoHide(top, true);
+    }
+
+    void buildTopInner() {
         float x = 20;
         x = pill(x, I18n.L("OBD", "OBD"), "speed", 0xFFC0392B, 0xFF7B1F16, 105, new Runnable() { public void run() { m.openScreen(ObdActivity.class); } });
         x = pill(x, I18n.L("الخريطة", "Map"), "map", 0xFF2E6FD8, 0xFF183F82, 125, new Runnable() { public void run() { m.runFnPublic("nav"); } });
@@ -445,6 +458,275 @@ public class Dash implements Obd.Listener {
         buildRoundDock(618);
     }
 
+    // ═════════════════ ثيمات 1.4.3: مربعات / زجاجي / دائري / مستقبل / شعار ═════════════════
+
+    /** زر هدف قابل للتغيير بلمسة مطوّلة (أيقونة أو أيقونة التطبيق) مع اسم اختياري تحته. */
+    View targetTile(final int idx, float x, float y, float size, int[] cols, float radius, boolean label, float labelSize, int iconColor) {
+        final String t = rdTarget(idx);
+        FrameLayout f = new FrameLayout(m);
+        if (cols != null) {
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, cols);
+            g.setCornerRadius(px(radius));
+            g.setStroke(Math.max(1, px(1)), 0x44FFFFFF);
+            f.setBackground(g);
+        }
+        Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : null;
+        float is = size * (appIc != null ? 0.66f : 0.5f);
+        FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(px(is), px(is));
+        l.gravity = Gravity.CENTER;
+        if (appIc != null) { ImageView iv = new ImageView(m); iv.setImageDrawable(appIc); f.addView(iv, l); }
+        else f.addView(icon(fnIcon(t.substring(3)), iconColor), l);
+        place(f, x, y, size, size);
+        View.OnClickListener go = new View.OnClickListener() { public void onClick(View v) { runTarget(t); } };
+        View.OnLongClickListener edit = new View.OnLongClickListener() { public boolean onLongClick(View v) { pickTarget(idx); return true; } };
+        f.setOnClickListener(go); f.setOnLongClickListener(edit);
+        if (label) {
+            TextView lb = tv(rdName(t), labelSize, 0xFFFFFFFF, true);
+            lb.setGravity(Gravity.CENTER);
+            place(lb, x - 30, y + size + 4, size + 60, labelSize + 10);
+            lb.setOnClickListener(go); lb.setOnLongClickListener(edit);
+        }
+        return f;
+    }
+
+    /** أزرار السابق/تشغيل/التالي في حاوية. */
+    void mediaButtons(FrameLayout c, float x, float y, float b, int playColor) {
+        ImageView prev = playBtn("skip_previous", 0x33FFFFFF);
+        playIc = playBtn("play_arrow", playColor);
+        ImageView next = playBtn("skip_next", 0x33FFFFFF);
+        prev.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+        playIc.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+        next.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_NEXT));
+        in(c, ar() ? next : prev, x, y + b * 0.12f, b * 0.76f, b * 0.76f);
+        in(c, playIc, x + b * 0.95f, y, b, b);
+        in(c, ar() ? prev : next, x + b * 2.1f, y + b * 0.12f, b * 0.76f, b * 0.76f);
+    }
+
+    void mediaText(FrameLayout c, float x, float y, float w, float size, boolean center) {
+        mediaTitle = center ? tv("", size, 0xFFFFFFFF, true) : rtext("", size, 0xFFFFFFFF, true);
+        if (center) mediaTitle.setGravity(Gravity.CENTER);
+        in(c, mediaTitle, x, y, w, size + 10);
+        mediaSub = center ? tv("", size * 0.7f, GOLD, false) : rtext("", size * 0.7f, GOLD, false);
+        if (center) mediaSub.setGravity(Gravity.CENTER);
+        in(c, mediaSub, x, y + size + 12, w, size * 0.7f + 8);
+        View.OnClickListener open = new View.OnClickListener() { public void onClick(View v) { m.runFnPublic("music"); } };
+        View.OnLongClickListener choose = new View.OnLongClickListener() { public boolean onLongClick(View v) { m.pickMusicPublic(); return true; } };
+        mediaTitle.setOnClickListener(open); mediaTitle.setOnLongClickListener(choose);
+    }
+
+    // ── 1. مربعات ملوّنة ──
+    static final String[] TL_DEF = {"nav", "radio", "bt", "music", "settings", "apps", "youtube", "music", "iradio"};
+    void buildTiles() {
+        rdPrefix = "tl_"; rdDefs = TL_DEF;
+        buildTop();
+        int[][] small = {{0xFFFF9F43, 0xFFEE5A24}, {0xFF7BED9F, 0xFF2ED573}, {0xFFA29BFE, 0xFF6C5CE7}, {0xFFFF7EB3, 0xFFE84393}, {0xFF74B9FF, 0xFF0984E3}, {0xFFFF7675, 0xFFD63031}};
+        float slot = 1240f / 6;
+        for (int i = 0; i < 6; i++) targetTile(i, 20 + slot * (ar() ? 5 - i : i) + slot / 2 - 34, 70, 68, small[i], 18, true, 14, 0xFFFFFFFF);
+        int[][] big = {{0xFF55E6A5, 0xFF10B981}, {0xFFFF6B9A, 0xFFE11D48}, {0xFFFFC371, 0xFFF97316}};
+        for (int i = 0; i < 3; i++) {
+            float x = 20 + 420 * (ar() ? 2 - i : i);
+            View card = targetTile(6 + i, x, 176, 400, big[i], 26, false, 0, 0xFFFFFFFF);
+            ViewGroup.LayoutParams lp = card.getLayoutParams(); lp.height = px(250); card.setLayoutParams(lp);
+            TextView lb = tv(rdName(rdTarget(6 + i)), 24, 0xFFFFFFFF, true);
+            lb.setGravity(Gravity.CENTER);
+            place(lb, x, 380, 400, 34);
+        }
+        FrameLayout mc = new FrameLayout(m);
+        mc.setBackground(grad(0xE01E2A5A, 0xE00F1733, 26));
+        place(mc, 20, 444, 1240, 262);
+        CircleImg art = new CircleImg(m, CarImg.side(m, lit()), 0xFFFF6B9A, px(4), 0xFF0F1733, true);
+        in(mc, art, ar() ? 1030 : 20, 20, 190, 190);
+        art.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        litLong(m, art);
+        eq = new EqView(m);
+        in(mc, eq, ar() ? 250 : 230, 20, 760, 110);
+        mediaText(mc, ar() ? 250 : 230, 140, 760, 20, true);
+        mediaButtons(mc, ar() ? 520 : 500, 196, 60, 0xFFE11D48);
+        eq.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.runFnPublic("music"); } });
+    }
+
+    // ── 2. زجاجي حديث ──
+    static final String[] GL_DEF = {"settings", "nav", "music", "apps", "bt", "radio", "youtube", "prayer"};
+    void buildGlass() {
+        rdPrefix = "gl_"; rdDefs = GL_DEF;
+        buildTop();
+        FrameLayout mapc = new FrameLayout(m);
+        mapc.setBackground(grad(0xCC101826, 0xCC0B1220, 26));
+        place(mapc, ar() ? 660 : 20, 72, 600, 370);
+        try { map = new LiveMapView(m, k, 26 * k); in(mapc, map, 0, 0, 600, 370); } catch (Throwable e) { map = null; }
+        mapSpeed = tv("--", 22, 0xFFFFFFFF, true);
+        mapSpeed.setBackground(round(0xCC0E1218, 14));
+        mapSpeed.setPadding(px(12), px(4), px(12), px(4));
+        in(mapc, mapSpeed, 16, 14, -1, -1);
+        // صف أزرار زجاجي
+        FrameLayout q = new FrameLayout(m);
+        q.setBackground(round(0x66FFFFFF & 0x55FFFFFF | 0x22000000, 24));
+        place(q, ar() ? 660 : 20, 452, 600, 72);
+        for (int i = 0; i < 4; i++) targetTile(i, (ar() ? 660 : 20) + 30 + i * 145, 458, 60, new int[]{0x55FFFFFF, 0x22FFFFFF}, 30, false, 0, 0xFFFFFFFF);
+        // التاريخ والطقس
+        FrameLayout dw = new FrameLayout(m);
+        dw.setBackground(round(0x55223355, 24));
+        place(dw, ar() ? 660 : 20, 534, 600, 84);
+        dateTv = rtext("", 22, 0xFFFFFFFF, true);
+        in(dw, dateTv, 20, 10, 300, 64);
+        weatherTv = tv("", 20, GOLD, true);
+        in(dw, weatherTv, 330, 22, 250, 40);
+        // بطاقة الموسيقى
+        FrameLayout mc = new FrameLayout(m);
+        mc.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xE07C3AED, 0xE0DB2777, 0xE01E3A8A}));
+        ((GradientDrawable) mc.getBackground()).setCornerRadius(px(28));
+        place(mc, ar() ? 20 : 640, 72, 620, 546);
+        CircleImg art = new CircleImg(m, CarImg.side(m, lit()), 0x88FFFFFF, px(3), 0x33000000, true);
+        in(mc, art, 190, 24, 240, 240);
+        art.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        litLong(m, art);
+        mediaText(mc, 20, 286, 580, 26, true);
+        eq = new EqView(m);
+        in(mc, eq, 40, 350, 540, 60);
+        mediaButtons(mc, 215, 430, 76, 0xFF111827);
+        // شريط التطبيقات
+        FrameLayout dock = new FrameLayout(m);
+        dock.setBackground(round(0xAA0B1220, 26));
+        place(dock, 20, 628, 1240, 80);
+        for (int i = 4; i < 8; i++) targetTile(i, (ar() ? 1160 - (i - 4) * 95 : 40 + (i - 4) * 95), 636, 64, new int[]{0x44FFFFFF, 0x22FFFFFF}, 18, false, 0, 0xFFFFFFFF);
+        clockTv = tv("", 30, 0xFFFFFFFF, true);
+        clockTv.setGravity(Gravity.CENTER);
+        place(clockTv, ar() ? 40 : 1040, 640, 200, 56);
+    }
+
+    // ── 3. الدائري (أزرار حول دائرة السيارة) ──
+    static final String[] RO_DEF = {"radio", "nav", "music", "bt", "youtube", "apps"};
+    void buildRound() {
+        rdPrefix = "ro_"; rdDefs = RO_DEF;
+        buildTop();
+        final int OR = 0xFFF59E0B;
+        View dim = new View(m);
+        dim.setBackgroundColor(0x99000000);
+        place(dim, 0, 64, 1280, 656);
+        clockTv = tv("", 54, 0xFFFFFFFF, true);
+        clockTv.setGravity(Gravity.CENTER);
+        place(clockTv, 440, 70, 400, 74);
+        CircleImg ci = new CircleImg(m, CarImg.side(m, lit()), OR, px(8), 0xFF1F2937, false);
+        place(ci, 470, 160, 340, 340);
+        ci.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        litLong(m, ci);
+        for (int i = 0; i < 6; i++) {
+            final int idx = i;
+            boolean left = i < 3;
+            int row = i % 3;
+            float y = 186 + row * 104;
+            float px0 = left ? 120 : 830;
+            final String t = rdTarget(i);
+            FrameLayout pill = new FrameLayout(m);
+            pill.setBackground(grad(0xFF374151, 0xFF1F2937, 40));
+            place(pill, px0, y, 330, 84);
+            TextView lb = tv(rdName(t), 22, 0xFFFFFFFF, true);
+            lb.setGravity(Gravity.CENTER);
+            in(pill, lb, left ? 10 : 110, 14, 210, 40);
+            View bar = new View(m);
+            bar.setBackground(round(OR, 3));
+            in(pill, bar, left ? 80 : 180, 62, 70, 6);
+            ImageView ic = icon(t.startsWith("fn:") ? fnIcon(t.substring(3)) : "apps", 0xFFFFFFFF);
+            in(pill, ic, left ? 250 : 24, 20, 44, 44);
+            pill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runTarget(t); } });
+            pill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickTarget(idx); return true; } });
+        }
+        FrameLayout bot = new FrameLayout(m);
+        place(bot, 390, 520, 500, 120);
+        mediaText(bot, 0, 0, 500, 22, true);
+        mediaButtons(bot, 150, 56, 60, OR);
+        mapSpeed = tv("--", 26, OR, true);
+        mapSpeed.setBackground(round(0xCC111827, 16));
+        mapSpeed.setPadding(px(16), px(6), px(16), px(6));
+        place(mapSpeed, 40, 640, -1, -1);
+        prayerBanner = tv("", 18, 0xFF4ADE80, true);
+        prayerBanner.setBackground(round(0xCC111827, 16));
+        prayerBanner.setPadding(px(16), px(8), px(16), px(8));
+        place(prayerBanner, 900, 646, -1, -1);
+        prayerBanner.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openScreen(PrayerActivity.class); } });
+    }
+
+    // ── 4. المستقبل (قائمة جانبية + عداد كبير + موسيقى) ──
+    static final String[] FU_DEF = {"bt", "music", "youtube", "nav", "radio", "apps"};
+    void buildFuture() {
+        rdPrefix = "fu_"; rdDefs = FU_DEF;
+        buildTop();
+        FrameLayout list = card(ar() ? 940 : 20, 72, 320, 560);
+        for (int i = 0; i < 6; i++) {
+            final int idx = i;
+            final String t = rdTarget(i);
+            FrameLayout row = new FrameLayout(m);
+            row.setBackground(round(0x2234D399, 16));
+            in(list, row, 14, 14 + i * 90, 292, 78);
+            Drawable appIc = t.startsWith("app:") ? appIcon(t.substring(4)) : null;
+            View ic;
+            if (appIc != null) { ImageView iv = new ImageView(m); iv.setImageDrawable(appIc); ic = iv; }
+            else ic = icon(fnIcon(t.substring(3)), 0xFF4ADE80);
+            in(row, ic, ar() ? 224 : 14, 14, 50, 50);
+            TextView lb = rtext(rdName(t), 22, 0xFFFFFFFF, true);
+            in(row, lb, ar() ? 14 : 76, 18, 200, 42);
+            row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runTarget(t); } });
+            row.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickTarget(idx); return true; } });
+        }
+        speedo = new Speedo(m);
+        place(speedo, 350, 72, 580, 560);
+        litLong(m, speedo);
+        FrameLayout side = ar() ? null : null;
+        float rx = ar() ? 20 : 940;
+        buildClock(rx, 72, 320, 150);
+        FrameLayout mc = new FrameLayout(m);
+        mc.setBackground(grad(0xE0122B1F, 0xE00B1A13, 24));
+        place(mc, rx, 236, 320, 396);
+        ImageView art = new ImageView(m);
+        art.setImageBitmap(CarImg.side(m, lit()));
+        art.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        in(mc, art, 20, 14, 280, 160);
+        art.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        mediaText(mc, 14, 186, 292, 20, true);
+        eq = new EqView(m);
+        in(mc, eq, 20, 246, 280, 50);
+        mediaButtons(mc, 36, 304, 76, 0xFF10B981);
+        prayerBanner = rtext("", 17, 0xFF4ADE80, true);
+        prayerBanner.setBackground(round(0x99102A1C, 16));
+        prayerBanner.setPadding(px(14), 0, px(14), 0);
+        place(prayerBanner, 350, 646, 580, 48);
+        prayerBanner.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openScreen(PrayerActivity.class); } });
+    }
+
+    // ── 5. الشعار (شعار سيارتك في دائرة معدنية) ──
+    static final String[] EM_DEF = {"music", "bt", "youtube", "nav", "radio", "apps"};
+    void buildEmblem() {
+        rdPrefix = "em_"; rdDefs = EM_DEF;
+        buildTop();
+        clockTv = tv("", 58, 0xFFFFFFFF, true);
+        clockTv.setGravity(ar() ? Gravity.LEFT : Gravity.RIGHT);
+        place(clockTv, ar() ? 40 : 900, 74, 340, 80);
+        dateTv = tv("", 18, 0xFFFFFFFF, true);
+        dateTv.setGravity(ar() ? Gravity.LEFT : Gravity.RIGHT);
+        place(dateTv, ar() ? 40 : 900, 156, 340, 28);
+        android.graphics.Bitmap logo = CarImg.logo(m);
+        CircleImg em = new CircleImg(m, logo != null ? logo : CarImg.side(m, lit()), 0xFFB8C0CC, px(10), 0xFF1A1D23, true);
+        place(em, 470, 120, 340, 340);
+        em.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
+        litLong(m, em);
+        FrameLayout mb = new FrameLayout(m);
+        place(mb, ar() ? 960 : 60, 330, 280, 100);
+        mediaButtons(mb, 0, 0, 84, 0x55000000);
+        FrameLayout mt = new FrameLayout(m);
+        place(mt, 340, 470, 600, 70);
+        mediaText(mt, 0, 0, 600, 20, true);
+        prayerBanner = tv("", 17, 0xFF4ADE80, true);
+        prayerBanner.setBackground(round(0x99111827, 16));
+        prayerBanner.setPadding(px(14), px(6), px(14), px(6));
+        place(prayerBanner, ar() ? 40 : 900, 196, -1, -1);
+        prayerBanner.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.openScreen(PrayerActivity.class); } });
+        FrameLayout dock = new FrameLayout(m);
+        dock.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xCC2A2E35, 0xEE111317}));
+        place(dock, 0, 560, 1280, 160);
+        float slot = 1240f / 6;
+        for (int i = 0; i < 6; i++) targetTile(i, 20 + slot * (ar() ? 5 - i : i) + slot / 2 - 40, 580, 80, null, 0, true, 16, 0xFFE5E7EB);
+    }
+
     // ───────────────────────── كروزر: صف أيقونات + ساعة + سيارة + شريط موسيقى ─────────────────────────
 
     static final String[] CR_DEF = {"nav", "radio", "youtube", "music", "bt", "apps"};
@@ -454,11 +736,7 @@ public class Dash implements Obd.Listener {
 
     void buildCruiser() {
         rdPrefix = "cr_"; rdDefs = CR_DEF;
-        int before = board.getChildCount();
         buildTop();
-        final List<View> top = new ArrayList<View>();
-        for (int i = before; i < board.getChildCount(); i++) top.add(board.getChildAt(i));
-        setupAutoHide(top);
         // صف الأيقونات
         int n = CR_DEF.length;
         float slot = 1240f / n;
@@ -546,7 +824,7 @@ public class Dash implements Obd.Listener {
     }
 
     /** الشريط العلوي يختفي بعد 5 ثوانٍ ويظهر بلمسة على مكان فارغ (لمسة مطوّلة على الفراغ: تشغيل/إيقاف الإخفاء). */
-    void setupAutoHide(final List<View> top) {
+    void setupAutoHide(final List<View> top, final boolean longToggles) {
         final Runnable hide = new Runnable() { public void run() {
             if (!prefs.getBoolean("top_autohide", true)) return;
             for (final View v : top) v.animate().alpha(0f).setDuration(400).withEndAction(new Runnable() { public void run() { v.setVisibility(View.INVISIBLE); } });
@@ -560,6 +838,7 @@ public class Dash implements Obd.Listener {
         board.setClickable(true);
         board.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { show.run(); } });
         board.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+            if (!longToggles) { toggleLit(m); return true; }   // وضع القيادة: اللمسة المطوّلة تبقى نهار ⇄ ليل
             boolean on = !prefs.getBoolean("top_autohide", true);
             prefs.edit().putBoolean("top_autohide", on).apply();
             m.toastPublic(on ? I18n.L("الشريط العلوي يختفي تلقائياً ✓", "Top bar auto-hide on ✓") : I18n.L("الشريط العلوي ظاهر دائماً", "Top bar always visible"));
@@ -713,12 +992,16 @@ public class Dash implements Obd.Listener {
         exit.setGravity(Gravity.CENTER);
         exit.setBackground(round(0x991A2440, 24));
         place(exit, 20, 14, 260, 48);
+        final View exitV = exit;
         exit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { exitDrive(); } });
         TextView th = tv(I18n.L("ثيمات", "Themes"), 18, 0xFFFFFFFF, true);
         th.setGravity(Gravity.CENTER);
         th.setBackground(round(0x991A2440, 24));
         place(th, 292, 14, 120, 48);
         th.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { chooseLayout(); } });
+        List<View> dtop = new ArrayList<View>();
+        dtop.add(exitV); dtop.add(th);
+        setupAutoHide(dtop, false);
         clockTv = tv("", 54, 0xFFFFFFFF, true);
         clockTv.setGravity(Gravity.RIGHT);
         place(clockTv, 860, 10, 260, 70);

@@ -1288,6 +1288,9 @@ public class Main extends Activity {
         }
         View gear = circleIcon("settings", 40, 22, CIRCLE);
         place(board, gear, ox + 964 + ex, 12, 40, 40);
+        classicTop.clear();
+        classicTop.add(right); classicTop.add(themesBtn); classicTop.add(ytBtn); classicTop.add(gear);
+        classicAutoHide();
         gear.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openSettings(); }
         });
@@ -4864,6 +4867,24 @@ public class Main extends Activity {
     /** Modo «Sistema»: sigue el modo oscuro de la pantalla (algunas lo activan al encender las luces del carro). */
     private boolean lastNightUi = false;
     private int litTick;
+    private final java.util.List<View> classicTop = new java.util.ArrayList<View>();
+    private final Runnable classicHide = new Runnable() { public void run() {
+        if (!prefs.getBoolean("top_autohide", true)) return;
+        for (final View v : classicTop) v.animate().alpha(0f).setDuration(400).withEndAction(new Runnable() { public void run() { v.setVisibility(View.INVISIBLE); } });
+    }};
+
+    /** الكلاسيكي: أزرار الشريط العلوي تختفي بعد 5 ثوانٍ (الساعة تبقى)، وتظهر بلمسة على مكان فارغ. */
+    private void classicAutoHide() {
+        h.removeCallbacks(classicHide);
+        h.postDelayed(classicHide, 5000);
+        board.setClickable(true);
+        board.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            for (View x : classicTop) { x.setVisibility(View.VISIBLE); x.animate().alpha(1f).setDuration(250); }
+            h.removeCallbacks(classicHide);
+            h.postDelayed(classicHide, 5000);
+        }});
+    }
+
     private Boolean lastLit;
     private boolean introTried;
 
@@ -6574,6 +6595,8 @@ public class Main extends Activity {
             new Runnable() { public void run() { prefs.edit().remove("lit_src").remove("lit_on").apply(); showSettings(settingsCat); rebuild(); } });
         toggle(sc, I18n.L("وضع خفيف", "Light mode"), I18n.L("بدون توهج ولا حركة للطريق · يعمل تلقائياً إذا كانت الذاكرة أقل من 1.5 جيغا", "No glow and no road motion · on by default when memory is under 1.5 GB"),
             Dash.lite(this), new IntCb() { public void on(int i) { prefs.edit().putBoolean("dash_lite", i == 1).apply(); rebuild(); } });
+        toggle(sc, I18n.L("إخفاء الشريط العلوي تلقائياً", "Auto-hide the top bar"), I18n.L("يختفي بعد 5 ثوانٍ ويظهر بلمسة على مكان فارغ · لكل الثيمات", "Hides after 5 s, tap an empty spot to show · all themes"),
+            prefs.getBoolean("top_autohide", true), new IntCb() { public void on(int i) { prefs.edit().putBoolean("top_autohide", i == 1).apply(); rebuild(); } });
         toggle(sc, I18n.L("أرقام هندية (١٢٣)", "Eastern Arabic digits (١٢٣)"), I18n.L("للساعة والعدّاد والمواقيت في التصاميم الجديدة", "For the clock, gauge and prayer times in the new layouts"),
             prefs.getBoolean("digits_ar", false), new IntCb() { public void on(int i) { prefs.edit().putBoolean("digits_ar", i == 1).apply(); I18n.arabicDigits = i == 1; rebuild(); } });
 
