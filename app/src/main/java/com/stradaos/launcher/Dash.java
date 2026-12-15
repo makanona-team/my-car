@@ -491,9 +491,9 @@ public class Dash implements Obd.Listener {
 
     /** أزرار السابق/تشغيل/التالي في حاوية. */
     void mediaButtons(FrameLayout c, float x, float y, float b, int playColor) {
-        ImageView prev = playBtn("skip_previous", 0x33FFFFFF);
+        ImageView prev = playBtn("skip_previous", 0xFF2A3142);
         playIc = playBtn("play_arrow", playColor);
-        ImageView next = playBtn("skip_next", 0x33FFFFFF);
+        ImageView next = playBtn("skip_next", 0xFF2A3142);
         prev.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
         playIc.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
         next.setOnClickListener(m.mediaClickPublic(KeyEvent.KEYCODE_MEDIA_NEXT));
@@ -553,7 +553,10 @@ public class Dash implements Obd.Listener {
         FrameLayout mapc = new FrameLayout(m);
         mapc.setBackground(grad(0xCC101826, 0xCC0B1220, 26));
         place(mapc, ar() ? 660 : 20, 72, 600, 370);
-        try { map = new LiveMapView(m, k, 26 * k); in(mapc, map, 0, 0, 600, 370); } catch (Throwable e) { map = null; }
+        try {
+            map = new LiveMapView(m, k, 26 * k); in(mapc, map, 0, 0, 600, 370);
+            Prayer.Place pl0 = Prayer.place(m); map.setPosition(pl0.lat, pl0.lon, Float.NaN, 0);   // موقع مبدئي حتى يصل GPS
+        } catch (Throwable e) { map = null; }
         mapSpeed = tv("--", 22, 0xFFFFFFFF, true);
         mapSpeed.setBackground(round(0xCC0E1218, 14));
         mapSpeed.setPadding(px(12), px(4), px(12), px(4));
@@ -606,7 +609,7 @@ public class Dash implements Obd.Listener {
         clockTv = tv("", 54, 0xFFFFFFFF, true);
         clockTv.setGravity(Gravity.CENTER);
         place(clockTv, 440, 70, 400, 74);
-        CircleImg ci = new CircleImg(m, CarImg.side(m, lit()), OR, px(8), 0xFF1F2937, false);
+        CircleImg ci = new CircleImg(m, CarImg.side(m, lit()), OR, px(8), 0xFF1F2937, true);
         place(ci, 470, 160, 340, 340);
         ci.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { carMenu(m); } });
         litLong(m, ci);
@@ -921,6 +924,7 @@ public class Dash implements Obd.Listener {
         try {
             map = new LiveMapView(m, k, 22 * k);
             in(mc, map, 0, 0, 620, 568);
+            Prayer.Place pl0 = Prayer.place(m); map.setPosition(pl0.lat, pl0.lon, Float.NaN, 0);
         } catch (Throwable e) { map = null; }
         mapSpeed = tv("--", 24, 0xFFFFFFFF, true);
         mapSpeed.setBackground(round(0xCC0E1218, 14));
