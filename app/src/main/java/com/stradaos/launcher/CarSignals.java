@@ -30,6 +30,14 @@ final class CarSignals {
         "com.unisound.intent.action.ACC_ON", "com.unisound.intent.action.DO_WAKEUP", "com.unisound.intent.action.DO_WAKEUP_DOFUN",
         "com.android.action_acc_on", "android.intent.action.ACC_ON", "YZS_ACC_ON",
     };
+    /** رسائل محتملة للرجوع للخلف (أسماؤها تختلف بين الشاشات؛ نسجّل أي وحدة توصل). */
+    static final String[] REVERSE = {
+        "com.tw.action.REVERSE", "com.tw.reverse", "com.tw.backcar", "com.tw.action.BACKCAR",
+        "android.intent.action.REVERSE", "android.intent.action.BACK_CAR", "com.android.action.REVERSE_ON", "com.android.action.REVERSE_OFF",
+        "com.unisound.intent.action.REVERSE_START", "com.unisound.intent.action.REVERSE_STOP", "com.unisound.intent.action.BACKCAR_START", "com.unisound.intent.action.BACKCAR_STOP",
+        "com.zjinnova.zlink.action.REVERSE_START", "com.zjinnova.zlink.action.REVERSE_STOP", "com.zjinnova.zlink.action.BACKCAR_START", "com.zjinnova.zlink.action.BACKCAR_STOP",
+        "com.ts.reverse", "com.ts.backcar", "com.dofun.reverse", "com.dofun.action.REVERSE", "action.reverse.status", "REVERSE_STATUS", "BACKCAR_STATUS",
+    };
     static final String[] SLEEP = {
         "com.unisound.intent.action.ACC_OFF", "com.unisound.intent.action.DO_SLEEP", "com.unisound.intent.action.DO_SHUTDOWN",
         "com.android.action_acc_off", "YZS_ACC_OFF",
@@ -51,6 +59,8 @@ final class CarSignals {
         for (String a : LIGHT) f.addAction(a);
         for (String a : WAKE) f.addAction(a);
         for (String a : SLEEP) f.addAction(a);
+        for (String a : REVERSE) f.addAction(a);
+        f.addAction(Intent.ACTION_SCREEN_OFF);
         try { app.registerReceiver(new BroadcastReceiver() { public void onReceive(Context x, Intent i) { handle(x, i); } }, f); }
         catch (Throwable e) { Guard.log("CarSignals: " + e); }
     }
@@ -64,14 +74,47 @@ final class CarSignals {
         return b.toString();
     }
 
+    /** سطر بسجل «رسائل الشاشة». */
+    static void note(String d) {
+        synchronized (log) {
+            log.addFirst(new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + "  " + d);
+            while (log.size() > 80) log.removeLast();
+        }
+        android.util.Log.i("MyCarSig", d);
+    }
+
+    /** آخر مرة نامت الشاشة: رسالة نوم، أو انطفاء، أو توقف المعالج (فرق elapsed − uptime). */
+    private static volatile boolean sleptSinceWake = true;
+    private static long lastDeep = -1, lastWakeAt = 0;
+    static void slept() { sleptSinceWake = true; }
+
+    private static boolean reallySlept() {
+        long deep = android.os.SystemClock.elapsedRealtime() - android.os.SystemClock.uptimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();
+        boolean s = sleptSinceWake || (lastDeep >= 0 && deep - lastDeep > 20000) || now - lastWakeAt > 20 * 60000L;
+        lastDeep = deep;
+        if (s) lastWakeAt = now;
+        return s;
+    }
+
+    static Boolean reverseOf(String a, String d) {
+        String u = (a + " " + d).toUpperCase(Locale.US);
+        if (!(u.contains("REVERSE") || u.contains("BACKCAR") || u.contains("BACK_CAR"))) return null;
+        if (u.contains("STOP") || u.contains("_OFF") || u.contains("=FALSE") || u.contains("=0") || u.contains("EXIT") || u.contains("END")) return false;
+        return true;
+    }
+
     static void handle(Context c, Intent i) {
         String a = i.getAction();
         if (a == null) return;
         String d = describe(i);
+        if (Intent.ACTION_SCREEN_OFF.equals(a)) { slept(); return; }
         synchronized (log) {
             log.addFirst(new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + "  " + d);
-            while (log.size() > 60) log.removeLast();
+            while (log.size() > 80) log.removeLast();
         }
+        for (String r : REVERSE) if (r.equals(a)) { Boolean on = reverseOf(a, d); Front.reverse(on == null || on); note("🚗 رجوع للخلف: " + (on == null || on ? "R" : "انتهى")); return; }
+        for (String s : SLEEP) if (s.equals(a)) { slept(); break; }
         Guard.log("signal: " + d);
         android.util.Log.i("MyCarSig", d + " -> night=" + nightOf(a, d));
         Boolean nd = nightOf(a, d);
@@ -94,18 +137,25 @@ final class CarSignals {
         return null;
     }
 
-    /** تشغيل السيارة: My Car للواجهة بالثيم المحفوظ، ثم الترحيب. */
+    /**
+     * تشغيل السيارة: My Car للواجهة بالثيم المحفوظ، ثم الترحيب.
+     * 1.4.4: بس إذا الشاشة نامت فعلاً قبلها (مو كل رسالة «إيقاظ» بنص المشوار)،
+     * وكل رجعة تمر من Front: تنلغى إذا اشتغلت كاميرا الرجوع.
+     */
     static void wake(Context c) {
         try {
             if (!c.getSharedPreferences("launcher", 0).getBoolean("boot_open", true)) return;
+            if (!reallySlept()) { note("تجاهلنا رسالة الإيقاظ: الشاشة ما كانت نايمة"); return; }
+            sleptSinceWake = false;
             final Context app = c.getApplicationContext();
-            Runnable open = new Runnable() { public void run() {
-                try { app.startActivity(new Intent(app, Main.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT).putExtra("from_wake", true)); }
-                catch (Throwable ignored) { }
+            Runnable open = new Runnable() { public void run() { Front.go(app, "تشغيل السيارة", "from_wake"); } };
+            Runnable again = new Runnable() { public void run() {
+                if (Front.mainResumed) return;
+                Front.go(app, "تشغيل السيارة (مرة ثانية)", "from_wake");
             }};
             android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
             h.post(open);
-            h.postDelayed(open, 3000);   // إن فتح لانشر المصنع نفسه بعدنا بقليل
+            h.postDelayed(again, 3000);   // إن فتح لانشر المصنع نفسه بعدنا بقليل
         } catch (Throwable e) { Guard.log("wake: " + e); }
     }
 }

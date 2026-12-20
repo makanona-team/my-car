@@ -401,16 +401,14 @@ public class Main extends Activity {
             if (now != null && !now.equals(BtBridge.PKG) && !now.equals(btMusicApp() != null ? btMusicApp().getPackageName() : "")) {
                 BtBridge.log("no se volvió: el usuario abrió " + now); return;
             }
+            if (Front.blocked(Main.this) != null) { Front.go(Main.this, "بعد البلوتوث", null); return; }
             try {
                 if (back >= 0) {
                     ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(back, 0);
                     return;
                 }
             } catch (Throwable ignored) { }
-            try {
-                startActivity(new Intent(Main.this, Main.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
-            } catch (Throwable ignored) { }
+            Front.go(Main.this, "بعد البلوتوث", null);
         }}, prefs.getInt("bt_return_ms", clwBt ? 2000 : 2500));
     }
 
@@ -439,6 +437,8 @@ public class Main extends Activity {
     protected void onResume() {
         super.onResume();
         if (dash != null) dash.resume();
+        Front.mainResumed = true;
+        Front.init(this);
         CarSignals.register(this);
         CarSignals.onLight = new Runnable() { public void run() { root.post(new Runnable() { public void run() {
             boolean l = Dash.litNow(Main.this);
@@ -491,6 +491,7 @@ public class Main extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        Front.mainResumed = false;
         if (dash != null) dash.pause();
         stopGps();
         h.removeCallbacks(ticker);
@@ -3793,7 +3794,7 @@ public class Main extends Activity {
             if (!launchSaved("music_app")) launchPkg(pkg);
             // My Car: المشغّل يبدأ التشغيل عند فتحه؛ نرجع للواجهة وتبقى الموسيقى بالخلفية
             if (prefs.getBoolean("music_return", true)) h.postDelayed(new Runnable() { public void run() {
-                try { startActivity(new Intent(Main.this, Main.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); } catch (Throwable ignored) { }
+                Front.go(Main.this, "بعد فتح مشغّل الموسيقى", null);
             }}, 3500);
         }}, 2500);
         return true;
@@ -6066,7 +6067,7 @@ public class Main extends Activity {
         row(hm, "Launcher predeterminado", "La que aparece al encender y al tocar Inicio", def ? "StradaOS ✓" : "Otra · toca para cambiar", new Runnable() { public void run() {
             if (isDefaultHome()) homeHelp(); else makeDefaultHome();
         }});
-        toggle(hm, "Abrir StradaOS al encender", "Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)", prefs.getBoolean("boot_open", true), new IntCb() { public void on(int i) {
+        toggle(hm, I18n.L("رجوع My Car تلقائياً عند التشغيل", "Bring My Car back on start"), I18n.L("يرجع للواجهة لما تشتغل السيارة · ما بيغطي كاميرا الرجوع أبداً", "Returns on ignition · never covers the reverse camera"), prefs.getBoolean("boot_open", true), new IntCb() { public void on(int i) {
             prefs.edit().putBoolean("boot_open", i == 1).apply(); showSettings(settingsCat);
         }});
         // 2.21 (rvilonen-spec, #15): abrir una app al encender (la radio, para que empiece a sonar) y volver al inicio
@@ -6341,7 +6342,7 @@ public class Main extends Activity {
     private long screenOffAt;
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); sleepNow(); return; }
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); CarSignals.slept(); sleepNow(); return; }
             wakeNow();
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) runBootApp(1500);
             screenOffAt = 0;
@@ -6401,10 +6402,7 @@ public class Main extends Activity {
                 // si el usuario ya abrió otra cosa, no se le quita
                 String now = topPackage();
                 if (now != null && !now.equals(cn.getPackageName()) && !now.equals(getPackageName())) return;
-                try {
-                    startActivity(new Intent(Main.this, Main.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
-                } catch (Throwable ignored) { }
+                Front.go(Main.this, "بعد تطبيق التشغيل", null);
             }}, 3500);
         }}, delay);
     }
