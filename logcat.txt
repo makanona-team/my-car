@@ -1,0 +1,332 @@
+--------- beginning of main
+12-20 12:53:16.018  1650  1925 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-20 12:53:16.019  1650  1650 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-20 12:53:16.019  1650  1650 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-20 12:53:16.021  1650  1650 I Dialer  : VvmTaskReceiver - task received
+12-20 12:53:16.021  1650  1650 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-20 12:53:16.021  1650  1650 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-20 12:53:16.021  1650  1650 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@dbe0493 queued, executing in 5000
+12-20 12:53:16.021  1650  1650 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@dbe0493 added
+12-20 12:53:16.021  1650  1650 I Dialer  : VvmTaskExecutor - minimal wait time:4999
+12-20 12:53:16.021  1650  1650 I Dialer  : VvmTaskExecutor - sleep for 4999 millis
+--------- beginning of system
+12-20 12:53:14.546   506  1038 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:16.354   506  2347 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.feras.mycar.debug/com.stradaos.launcher.Main (has extras)} from uid 2000
+12-20 12:53:16.355   506   542 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-20 12:53:16.375   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-20 12:53:16.554   506  1038 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:17.879   506  1038 I ActivityTaskManager: START u0 {cmp=com.feras.mycar.debug/com.stradaos.launcher.DiagActivity} from uid 10130
+12-20 12:53:17.880   506   542 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-20 12:53:17.883   416   416 I perfetto: ing_service_impl.cc:758 Configured tracing session 6, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-20 12:53:17.883   398   398 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=6)
+12-20 12:53:17.887   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-20 12:53:17.888   506  1038 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (39700)
+12-20 12:53:17.888   506  1038 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.889   506  1038 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:17.935   398   398 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+--------- beginning of kernel
+12-20 12:53:18.169     0     0 W perfetto: enabled ftrace
+12-20 12:53:17.944   506  1038 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10130; state: ENABLED
+12-20 12:53:17.945   506  1038 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10130; state: DISABLED
+12-20 12:53:17.948  2315  2315 W Thread-4: type=1400 audit(0.0:36): avc: denied { getattr } for path="/mnt/pass_through" dev="tmpfs" ino=753 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:17.952  2315  2315 W Thread-4: type=1400 audit(0.0:37): avc: denied { getattr } for path="/mnt/media_rw" dev="tmpfs" ino=748 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_media_rw_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:17.978   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3fb860000 0x3fbbe4000]
+12-20 12:53:17.952  2315  2315 W Thread-4: type=1400 audit(0.0:38): avc: denied { getattr } for path="/mnt/product" dev="tmpfs" ino=84 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_product_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:17.990   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8e10000 0x3f9194000]
+12-20 12:53:17.995   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f9194000 0x3f9518000]
+12-20 12:53:18.253     0     0 W audit   : audit_lost=7 audit_rate_limit=5 audit_backlog_limit=64
+12-20 12:53:18.255     0     0 E audit   : rate limit exceeded
+12-20 12:53:17.952  2315  2315 W Thread-4: type=1400 audit(0.0:39): avc: denied { getattr } for path="/mnt/vendor" dev="tmpfs" ino=83 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:18.004  2315  2315 W Thread-4: type=1400 audit(0.0:40): avc: denied { read } for name="backlight" dev="sysfs" ino=351 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:18.030   506   547 I ActivityTaskManager: Displayed com.feras.mycar.debug/com.stradaos.launcher.DiagActivity: +149ms
+12-20 12:53:18.558   506  2347 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:20.446  2381  2381 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 12:53:20.448  2381  2381 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-20 12:53:20.448  2381  2381 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-20 12:53:20.448  2381  2381 I AndroidRuntime: Using default boot image
+12-20 12:53:20.448  2381  2381 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-20 12:53:20.448  2381  2381 I AndroidRuntime: Leaving lock profiling enabled
+12-20 12:53:20.448  2381  2381 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-20 12:53:20.449  2381  2381 I app_process: Core platform API reporting enabled, enforcing=false
+12-20 12:53:20.444  2381  2381 W app_process: type=1400 audit(0.0:42): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-20 12:53:20.444  2381  2381 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-20 12:53:20.444  2381  2381 W app_process: type=1400 audit(0.0:45): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8276 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-20 12:53:20.493  2381  2381 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-20 12:53:20.493  2381  2381 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-20 12:53:20.496  2381  2381 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-20 12:53:20.496  2381  2381 I app_process: The ClassLoaderContext is a special shared library.
+12-20 12:53:20.503  2381  2381 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-20 12:53:20.505  2381  2381 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-20 12:53:20.508   506   539 D AutofillManagerService: Close system dialogs
+12-20 12:53:20.509   506   540 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=android/com.android.internal.app.ResolverActivity (has extras)} from uid 0
+12-20 12:53:20.509   506   542 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-20 12:53:20.510   715   715 V ShadeControllerImpl: NotificationShadeWindow: com.android.systemui.statusbar.phone.NotificationShadeWindowView{d8e291 I.E...... ......ID 0,0-1280,720} canPanelBeCollapsed(): false
+12-20 12:53:20.511   416   416 I perfetto: ing_service_impl.cc:758 Configured tracing session 7, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:2, uid:1071 session name: ""
+12-20 12:53:20.511   398   398 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=7)
+12-20 12:53:20.511  2381  2381 D AndroidRuntime: Shutting down VM
+12-20 12:53:20.515   506   542 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-20 12:53:20.516   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-20 12:53:20.521   279   279 D Zygote  : Forked child process 2399
+12-20 12:53:20.522   506   549 I ActivityManager: Start proc 2399:system:ui/1000 for pre-top-activity {android/com.android.internal.app.ResolverActivity}
+12-20 12:53:20.540  2399  2399 W system:ui: Unexpected CPU variant for X86 using defaults: x86_64
+12-20 12:53:20.547   391   404 I adbd    : jdwp connection from 2399
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.551   506  2347 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:20.561   506  2347 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:20.564  2399  2399 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-20 12:53:20.564  2399  2399 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-20 12:53:20.579  2399  2419 D AbstractResolverComp: Setting watchdog timer for 500ms
+12-20 12:53:20.581   506  2347 D CompatibilityChangeReporter: Compat change id reported: 136274596; UID 1000; state: ENABLED
+12-20 12:53:20.619   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3fbbe4000 0x3fbfe9000]
+12-20 12:53:20.621   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-20 12:53:20.621  2399  2399 I Gralloc4: mapper 4.x is not supported
+12-20 12:53:20.621  2399  2399 D HostConnection: createUnique: call
+12-20 12:53:20.622  2399  2399 D HostConnection: HostConnection::get() New Host Connection established 0x7f035a62c3d0, tid 2399
+12-20 12:53:20.622  2399  2399 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-20 12:53:20.622  2399  2399 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-20 12:53:20.635  2399  2399 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-20 12:53:20.664  2399  2399 D AbstractResolverComp: RANKER_SERVICE_RESULT
+12-20 12:53:20.665   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f9518000 0x3f991d000]
+12-20 12:53:20.668   506   547 D ArtManagerInternalImpl: /data/misc/iorapd/android/30/com.android.internal.app.ResolverActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-20 12:53:20.668   506   547 I ActivityTaskManager: Displayed android/com.android.internal.app.ResolverActivity: +156ms
+12-20 12:53:20.674   506   542 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-20 12:53:20.730  2399  2399 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.feras.mycar.debug/com.stradaos.launcher.Main}, intent component: ComponentInfo{com.feras.mycar.debug/com.stradaos.launcher.Main}
+12-20 12:53:20.730  2399  2399 I ResolverListAdapter: Add DisplayResolveInfo component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}, intent component: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+12-20 12:53:20.858   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8384000]
+12-20 12:53:20.903   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8384000 0x3f8708000]
+12-20 12:53:21.007   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8708000 0x3f8b0d000]
+12-20 12:53:21.058  1650  1925 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@dbe0493
+12-20 12:53:21.058  1650  1925 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-20 12:53:21.074  1730  1919 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-20 12:53:21.075  1650  1925 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-20 12:53:21.075  1650  1925 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-20 12:53:21.077  1730  1919 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-20 12:53:21.080  1058  1256 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-20 12:53:21.080  1058  1256 D SmsNumberUtils: destAddr is not formatted.
+12-20 12:53:21.080  1058  1256 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-20 12:53:22.562   506   642 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:22.887   398   398 I perfetto: probes_producer.cc:329  Producer stop (id=6)
+12-20 12:53:22.887   416   416 I perfetto: ng_service_impl.cc:1948 Tracing session 6 ended, total sessions:1
+12-20 12:53:23.982  2315  2315 I MyCarSig: com.unisound.intent.action.ACC_OFF -> night=null
+12-20 12:53:23.983  2427  2429 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-20 12:53:24.562   506  1122 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:25.513   398   398 I perfetto: probes_producer.cc:329  Producer stop (id=7)
+12-20 12:53:25.514   398   398 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-20 12:53:25.515   416   416 I perfetto: ng_service_impl.cc:1948 Tracing session 7 ended, total sessions:0
+12-20 12:53:25.761     0     0 W perfetto: disabled ftrace
+12-20 12:53:25.517   429  2395 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/android/30/com.android.internal.app.ResolverActivity/raw_traces/1797764005516825202.perfetto_trace.pb
+12-20 12:53:26.002  2315  2315 I MyCarSig: 🚗 رجوع للخلف: R
+12-20 12:53:26.563   506  1122 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:27.024  2315  2315 I MyCarSig: com.unisound.intent.action.ACC_ON -> night=null
+12-20 12:53:27.024   506   642 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.unisound.intent.action.ACC_ON flg=0x400010 } to com.feras.mycar.debug/com.stradaos.launcher.BootReceiver
+12-20 12:53:27.025  2437  2439 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-20 12:53:27.025   506   541 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-20 12:53:27.026  2315  2315 I MyCarSig: ⛔ ما رجعنا للواجهة (تشغيل السيارة): رجوع للخلف (R)
+12-20 12:53:28.565   506  1122 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:30.026  2315  2315 I MyCarSig: ⛔ ما رجعنا للواجهة (تشغيل السيارة (مرة ثانية)): رجوع للخلف (R)
+12-20 12:53:30.565   506   642 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:32.067   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3fb860000 0x3fbbe4000]
+12-20 12:53:32.196   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-20 12:53:32.196  2440  2440 I Gralloc4: mapper 4.x is not supported
+12-20 12:53:32.201  2440  2440 D HostConnection: createUnique: call
+12-20 12:53:32.201  2440  2440 D HostConnection: HostConnection::get() New Host Connection established 0x78a6de7d96d0, tid 2440
+12-20 12:53:32.202  2440  2440 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-20 12:53:32.202  2440  2440 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-20 12:53:32.208  2440  2440 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-20 12:53:32.264  1402  1950 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:32.272  1402  1950 W ModernMediaScanner: Failed to visit /data/local/tmp/s.png: java.nio.file.AccessDeniedException: /data/local/tmp/s.png
+12-20 12:53:32.273  1402  1950 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-20 12:53:32.273  2444  2446 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-20 12:53:32.278  1402  1950 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:32.260  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:46): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:32.268  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:47): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:32.268  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:48): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:32.268  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:49): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:32.304  2315  2315 I MyCarSig: 🚗 رجوع للخلف: انتهى
+12-20 12:53:32.268  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:50): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:32.268  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:51): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:44.330  2315  2315 I MyCarSig: com.unisound.intent.action.ACC_OFF -> night=null
+12-20 12:53:44.330  2455  2457 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-20 12:53:40.573   506   642 I chatty  : uid=1000(system) Binder:506_4 identical 5 lines
+12-20 12:53:42.575   506   642 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:44.576   506  1122 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:46.352  2315  2315 I MyCarSig: com.unisound.intent.action.ACC_ON -> night=null
+12-20 12:53:46.352   506  1122 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.unisound.intent.action.ACC_ON flg=0x400010 } to com.feras.mycar.debug/com.stradaos.launcher.BootReceiver
+12-20 12:53:46.353   506   542 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-20 12:53:46.353  2460  2462 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-20 12:53:46.354   506  2347 I ActivityTaskManager: START u0 {flg=0x10020000 cmp=com.feras.mycar.debug/com.stradaos.launcher.Main (has extras)} from uid 10130
+12-20 12:53:46.368   416   416 I perfetto: ing_service_impl.cc:758 Configured tracing session 8, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-20 12:53:46.368   398   398 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=8)
+12-20 12:53:46.369   346   361 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (35 us)
+12-20 12:53:46.371   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3fb860000 0x3fbbe4000]
+12-20 12:53:46.429  2315  2315 I MyCarSig: ↩ رجعنا للواجهة: تشغيل السيارة
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.432   506  2347 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:46.681     0     0 W perfetto: enabled ftrace
+12-20 12:53:46.435   398   398 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-20 12:53:46.436   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-20 12:53:46.439   715   851 D EglHelper: createEglContext start
+12-20 12:53:46.453   715   851 D EGL_emulation: eglCreateContext: 0x7f034a66dec0: maj 3 min 0 rcv 3
+12-20 12:53:46.453   715   851 D EglHelper: createEglContext done
+12-20 12:53:46.453   715   851 D EglHelper: createEglSurface start
+12-20 12:53:46.472   299   323 D goldfish-address-space: claimShared: Ask to claim region [0x3f8384000 0x3f8708000]
+12-20 12:53:46.481   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3fc384000 0x3fdfa4000]
+12-20 12:53:46.483   715   851 D EglHelper: createEglSurface done
+12-20 12:53:46.486   299   323 D goldfish-address-space: claimShared: Ask to claim region [0x3f8b0d000 0x3f8e91000]
+12-20 12:53:46.486   299   323 D goldfish-address-space: claimShared: Ask to claim region [0x3f8e91000 0x3f9215000]
+12-20 12:53:46.532   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3ff552000 0x3ff8d6000]
+12-20 12:53:46.555   506  2469 D HostConnection: HostConnection::get() New Host Connection established 0x7f035a62ded0, tid 2469
+12-20 12:53:46.568   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f8384000]
+12-20 12:53:46.601   506  2469 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-20 12:53:46.601   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8b0d000 0x3f8e91000]
+12-20 12:53:46.605   506   537 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:46.606   506  2469 D EGL_emulation: eglCreateContext: 0x7f034a6a81a0: maj 3 min 0 rcv 3
+12-20 12:53:46.616   506  2469 D EGL_emulation: eglMakeCurrent: 0x7f034a6a81a0: ver 3 0 (tinfo 0x7f02ea7351d0) (first time)
+12-20 12:53:46.650   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f8384000 0x3f8708000]
+12-20 12:53:46.666   506   541 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-20 12:53:47.056   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f4000000 0x3f5c20000]
+12-20 12:53:47.153   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c20000 0x3f7840000]
+12-20 12:53:48.606   506   946 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:50.254   506   946 D WifiNl80211Manager: Scan result ready event
+12-20 12:53:50.254   506   946 D WifiNative: Scan result ready event
+12-20 12:53:51.380   398   398 I perfetto: probes_producer.cc:329  Producer stop (id=8)
+12-20 12:53:51.381   416   416 I perfetto: ng_service_impl.cc:1948 Tracing session 8 ended, total sessions:0
+12-20 12:53:51.381   398   398 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-20 12:53:51.628     0     0 W perfetto: disabled ftrace
+12-20 12:53:52.477   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c20000 0x3f5fa4000]
+12-20 12:53:52.482   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-20 12:53:52.482  2472  2472 I Gralloc4: mapper 4.x is not supported
+12-20 12:53:52.486  2472  2472 D HostConnection: createUnique: call
+12-20 12:53:52.486  2472  2472 D HostConnection: HostConnection::get() New Host Connection established 0x7a3e363e6310, tid 2472
+12-20 12:53:52.486  2472  2472 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-20 12:53:52.486  2472  2472 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+12-20 12:53:52.495  2472  2472 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-20 12:53:52.605  1402  1950 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:50.607   506   946 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:52.616   506  1706 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:52.876     0     0 W audit   : audit_lost=8 audit_rate_limit=5 audit_backlog_limit=64
+12-20 12:53:52.879     0     0 E audit   : rate limit exceeded
+12-20 12:53:52.634  1402  1950 W ModernMediaScanner: Failed to visit /data/local/tmp/s.png: java.nio.file.AccessDeniedException: /data/local/tmp/s.png
+12-20 12:53:52.634  1402  1950 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 7ms, 0 inserts 0 updates 0 deletes
+12-20 12:53:52.636  1402  1950 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:52.604  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:52): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:52.624  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:53): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:52.624  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:54): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:52.624  1402  1402 I chatty  : uid=10127(com.android.providers.media.module) identical 1 line
+12-20 12:53:52.624  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:56): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:52.697  2315  2315 I MyCarSig: com.unisound.intent.action.DO_WAKEUP -> night=null
+12-20 12:53:52.697  2315  2315 I MyCarSig: تجاهلنا رسالة الإيقاظ: الشاشة ما كانت نايمة
+12-20 12:53:52.698   506   946 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.unisound.intent.action.DO_WAKEUP flg=0x400010 } to com.feras.mycar.debug/com.stradaos.launcher.BootReceiver
+12-20 12:53:54.634   506  1706 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:55.753   506   946 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.feras.mycar.debug/com.stradaos.launcher.Main (has extras)} from uid 2000
+12-20 12:53:55.753   506   542 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-20 12:53:55.762   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-20 12:53:56.643   506   946 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:57.266   506   946 I ActivityTaskManager: START u0 {cmp=com.feras.mycar.debug/com.stradaos.launcher.DiagActivity} from uid 10130
+12-20 12:53:57.279   506   542 D EventSequenceValidator: Transition from INTENT_FAILED to INTENT_STARTED
+12-20 12:53:57.282   506   542 D EventSequenceValidator: Transition from INTENT_STARTED to INTENT_FAILED
+12-20 12:53:57.302   506  1706 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (86272)
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.302   506  1706 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-20 12:53:57.400   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f5c20000 0x3f5fa4000]
+12-20 12:53:57.403   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f5fa4000 0x3f6328000]
+12-20 12:53:57.406   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f6328000 0x3f66ac000]
+12-20 12:53:57.376  2315  2315 W Thread-5: type=1400 audit(0.0:58): avc: denied { getattr } for path="/mnt/pass_through" dev="tmpfs" ino=753 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:57.376  2315  2315 W Thread-5: type=1400 audit(0.0:59): avc: denied { getattr } for path="/mnt/media_rw" dev="tmpfs" ino=748 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_media_rw_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:57.680     0     0 W audit   : audit_lost=9 audit_rate_limit=5 audit_backlog_limit=64
+12-20 12:53:57.688     0     0 E audit   : rate limit exceeded
+12-20 12:53:57.447   506   547 I ActivityTaskManager: Displayed com.feras.mycar.debug/com.stradaos.launcher.DiagActivity: +176ms
+12-20 12:53:57.376  2315  2315 W Thread-5: type=1400 audit(0.0:60): avc: denied { getattr } for path="/mnt/product" dev="tmpfs" ino=84 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_product_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:57.376  2315  2315 W Thread-5: type=1400 audit(0.0:61): avc: denied { getattr } for path="/mnt/vendor" dev="tmpfs" ino=83 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:mnt_vendor_file:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:57.428  2315  2315 W Thread-5: type=1400 audit(0.0:62): avc: denied { read } for name="backlight" dev="sysfs" ino=351 scontext=u:r:untrusted_app_27:s0:c130,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=0 app=com.feras.mycar.debug
+12-20 12:53:58.645   506  1038 W ActivityManager: Unable to start service Intent { cmp=com.clw.btmusic/.BTPlaybackService } U=0: not found
+12-20 12:53:58.801   299   310 D goldfish-address-space: claimShared: Ask to claim region [0x3f66ac000 0x3f6a30000]
+12-20 12:53:58.807   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-20 12:53:58.808  2502  2502 I Gralloc4: mapper 4.x is not supported
+12-20 12:53:58.811  2502  2502 D HostConnection: createUnique: call
+12-20 12:53:58.811  2502  2502 D HostConnection: HostConnection::get() New Host Connection established 0x73c4f6f9bd90, tid 2502
+12-20 12:53:58.812  2502  2502 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-20 12:53:58.812  2502  2502 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f3ffe000 size 0x2000
+12-20 12:53:58.819  2502  2502 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-20 12:53:58.871  1402  1950 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:58.868  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:64): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:59.125     0     0 W audit   : audit_lost=10 audit_rate_limit=5 audit_backlog_limit=64
+12-20 12:53:59.129     0     0 E audit   : rate limit exceeded
+12-20 12:53:58.872  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:65): avc: denied { getattr } for comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:58.890  1402  1950 W ModernMediaScanner: Failed to visit /data/local/tmp/s.png: java.nio.file.AccessDeniedException: /data/local/tmp/s.png
+12-20 12:53:58.876  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:66): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-20 12:53:58.898  1402  1950 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 21ms, 0 inserts 0 updates 0 deletes
+12-20 12:53:58.899  1402  1950 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///data/local/tmp/s.png flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-20 12:53:58.876  1402  1402 W com.android.providers.media.module: type=1400 audit(0.0:67): avc: denied { search } for comm=4173796E635461736B202331 name="tmp" dev="dm-5" ino=65538 scontext=u:r:mediaprovider_app:s0:c127,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
